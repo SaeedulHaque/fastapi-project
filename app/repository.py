@@ -100,6 +100,11 @@ async def get_file(
     return await db.scalar(statement)
 
 
+async def delete_file(db: AsyncSession, record: models.StudentFile) -> None:
+    await db.delete(record)
+    await _commit(db)
+
+
 async def list_stored_names(db: AsyncSession, student_id: int) -> list[str]:
     statement = select(models.StudentFile.stored_name).where(
         models.StudentFile.student_id == student_id

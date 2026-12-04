@@ -10,7 +10,7 @@ from app.errors import (
     NotFoundError,
     UnsupportedFileTypeError,
 )
-from app.uploads import ALLOWED_TYPES, MAX_UPLOAD_BYTES, UploadedFile
+from app.uploads import ALLOWED_TYPES, MAX_UPLOAD_BYTES, UploadedFile, matches_type
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
@@ -89,6 +89,8 @@ async def read_upload(file: UploadFile = File(...)) -> UploadedFile:
         raise FileTooLargeError(MAX_UPLOAD_BYTES)
     if not data:
         raise AppError("The file is empty")
+    if not matches_type(file.content_type, data):
+        raise UnsupportedFileTypeError(", ".join(sorted(ALLOWED_TYPES)))
     # Keep only the last part of the name, so "../../x.png" becomes "x.png"
     name = (file.filename or "").replace("\\", "/").split("/")[-1][:255] or "file"
     return UploadedFile(

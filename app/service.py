@@ -121,6 +121,11 @@ async def get_student_file(
     return await repository.get_file(db, student_id, file_id)
 
 
+async def delete_student_file(db: AsyncSession, record: models.StudentFile) -> None:
+    await repository.delete_file(db, record)  # the row first
+    await storage.delete(record.stored_name)  # then the file
+
+
 async def file_exists(record: models.StudentFile) -> bool:
     return await storage.exists(record.stored_name)
 

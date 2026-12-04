@@ -1,6 +1,10 @@
 from datetime import datetime
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+
+# Every role the app checks for. The users.role column stores one of these.
+Role = Literal["admin", "teacher", "viewer"]
 
 
 class StudentBase(BaseModel):
@@ -63,6 +67,14 @@ class StudentPage(BaseModel):
 class UserCreate(BaseModel):
     email: str
     password: str = Field(min_length=8, max_length=128)
+
+
+class AccountCreate(BaseModel):
+    """An account made by an admin, who picks the role."""
+
+    email: EmailStr = Field(max_length=100)
+    password: str = Field(min_length=8, max_length=128)
+    role: Role = "viewer"
 
 
 class UserOut(BaseModel):

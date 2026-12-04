@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from app import schemas
 from app.errors import register_error_handlers
 from app.middleware import register_middleware
-from app.routers import auth, students
+from app.routers import auth, students, users
 
 load_dotenv()
 
@@ -23,6 +23,7 @@ To try a protected endpoint, press **Authorize** and sign in with your email and
 TAGS = [
     {"name": "health", "description": "Is the API running?"},
     {"name": "auth", "description": "Register, log in and read your own account."},
+    {"name": "users", "description": "Accounts made by an admin, with any role."},
     {"name": "students", "description": "Student records and their uploaded files."},
 ]
 
@@ -48,6 +49,7 @@ app = FastAPI(
 register_error_handlers(app)
 register_middleware(app)
 app.include_router(auth.router)
+app.include_router(users.router)
 app.include_router(students.router)
 
 

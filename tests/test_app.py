@@ -74,7 +74,7 @@ def test_the_openapi_file_describes_the_api(client):
     spec = client.get("/openapi.json").json()
 
     assert spec["info"]["title"] == "Student API"
-    assert {tag["name"] for tag in spec["tags"]} == {"health", "auth", "students"}
+    assert {tag["name"] for tag in spec["tags"]} == {"health", "auth", "users", "students"}
     assert "/students/{student_id}/files" in spec["paths"]
 
 

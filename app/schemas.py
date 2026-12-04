@@ -11,7 +11,19 @@ class StudentBase(BaseModel):
 
 
 class StudentCreate(StudentBase):
-    pass
+    # The example fills the body in Swagger's "Try it out" and shows in ReDoc.
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "name": "Amina Rahman",
+                    "email": "amina@school.test",
+                    "age": 15,
+                    "phone": "01700000000",
+                }
+            ]
+        }
+    )
 
 
 class StudentUpdate(BaseModel):
@@ -73,6 +85,15 @@ class ErrorBody(BaseModel):
 
 class ErrorOut(BaseModel):
     error: ErrorBody
+
+
+class ValidationErrorBody(ErrorBody):
+    # one entry per bad field: {"in": "body", "field": "name", "message": "..."}
+    fields: list[dict[str, str]]
+
+
+class ValidationErrorOut(BaseModel):
+    error: ValidationErrorBody
 
 
 class StudentFileOut(BaseModel):

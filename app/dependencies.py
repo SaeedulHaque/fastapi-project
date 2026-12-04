@@ -1,4 +1,4 @@
-from fastapi import Depends, File, HTTPException, Query, Request, UploadFile
+from fastapi import Depends, File, HTTPException, Query, UploadFile
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,10 +13,6 @@ from app.errors import (
 from app.uploads import ALLOWED_TYPES, MAX_UPLOAD_BYTES, UploadedFile, matches_type
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
-
-
-def log_request(request: Request):
-    print(f"{request.method} {request.url.path}")
 
 
 class Pagination:

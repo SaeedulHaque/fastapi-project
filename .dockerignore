@@ -1,0 +1,11 @@
+# secrets never go into an image
+.env
+
+# made on your machine, useless or harmful inside the image
+venv/
+.venv/
+**/__pycache__/
+.pytest_cache/
+uploads/
+.git/
+backup.sql

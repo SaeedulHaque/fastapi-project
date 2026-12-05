@@ -1,0 +1,14 @@
+# Used on top of compose.yaml while writing code:
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build
+services:
+  api:
+    image: student-api:dev
+    build:
+      target: dev
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "app"]
+    environment:
+      # empty means "decide by itself"; set to true if a saved file does not reload
+      WATCHFILES_FORCE_POLLING: ${WATCHFILES_FORCE_POLLING:-}
+    volumes:
+      - ./app:/code/app
+      - ./alembic:/code/alembic
